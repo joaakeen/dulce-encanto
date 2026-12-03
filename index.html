@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Encanto | Pastelería Artesanal</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <nav class="menu">
+        <div class="logo">🍰 Dulce Encanto</div>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#carta">Nuestra Carta</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#pedidos">Pedidos</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio" class="portada">
+        <div class="portada-texto">
+            <h1>Postres hechos con pasión</h1>
+            <p>Postres caseros, cheesecakes y combos dulces directo a tu mesa en Lima.</p>
+            <a href="#carta" class="btn">Ver Catálogo</a>
+        </div>
+    </header>
+
+    <section id="carta" class="contenedor">
+        <h2>Nuestros Favoritos</h2>
+        <div class="grid-productos">
+            <div class="card">
+                <img src="img/flan.jpg" alt="Flan Casero">
+                <h3>Flan Casero de Vainilla</h3>
+                <p>Suave flan artesanal bañado en caramelo líquido dorado.</p>
+                <span class="precio">S/ 15.00</span>
+                <a href="#pedidos" class="btn-comprar">Pedir ahora</a>
+            </div>
+
+            <div class="card">
+                <img src="img/budin y capuchino.jpg" alt="Budín y Capuchino">
+                <h3>Combo Budín y Capuchino</h3>
+                <p>Porción de budín tradicional con pasas acompañado de capuchino espumoso.</p>
+                <span class="precio">S/ 18.00</span>
+                <a href="#pedidos" class="btn-comprar">Pedir ahora</a>
+            </div>
+
+            <div class="card">
+                <img src="img/cheesecake maracuya.jpg" alt="Cheesecake de Maracuyá">
+                <h3>Cheesecake de Maracuyá</h3>
+                <p>Base crocante de galleta con crema suave y jalea natural de maracuyá.</p>
+                <span class="precio">S/ 22.00</span>
+                <a href="#pedidos" class="btn-comprar">Pedir ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="nosotros">
+        <div class="contenedor">
+            <h2>Sobre Nosotros</h2>
+            <p>En <strong>Dulce Encanto</strong> preparamos cada postre desde cero usando ingredientes frescos y seleccionados. Nuestro objetivo es endulzar tus tardes y celebraciones con recetas caseras inolvidables.</p>
+        </div>
+    </section>
+
+    <section id="pedidos" class="contenedor">
+        <h2>Haz tu Pedido</h2>
+        <form class="formulario">
+            <input type="text" placeholder="Tu nombre completo" required>
+            <input type="tel" placeholder="Tu número de WhatsApp" required>
+            <select>
+                <option>Selecciona un postre...</option>
+                <option>Flan Casero de Vainilla - S/ 15.00</option>
+                <option>Combo Budín y Capuchino - S/ 18.00</option>
+                <option>Cheesecake de Maracuyá - S/ 22.00</option>
+            </select>
+            <textarea rows="3" placeholder="Dedicatoria o detalles de entrega"></textarea>
+            <button type="submit" class="btn">Enviar Pedido</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Dulce Encanto - Proyecto Web creado por Hernando Flores</p>
+    </footer>
+
+</body>
+</html>
