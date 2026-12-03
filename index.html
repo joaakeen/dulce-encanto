@@ -11,22 +11,22 @@
     <nav class="menu">
         <div class="logo">🍰 Dulce Encanto</div>
         <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#carta">Nuestra Carta</a></li>
-            <li><a href="#nosotros">Nosotros</a></li>
-            <li><a href="#pedidos">Pedidos</a></li>
+            <li><a href="#" onclick="mostrarSeccion('inicio', event)">Inicio</a></li>
+            <li><a href="#" onclick="mostrarSeccion('carta', event)">Nuestra Carta</a></li>
+            <li><a href="#" onclick="mostrarSeccion('nosotros', event)">Nosotros</a></li>
+            <li><a href="#" onclick="mostrarSeccion('pedidos', event)">Pedidos</a></li>
         </ul>
     </nav>
 
-    <header id="inicio" class="portada">
+    <header id="inicio" class="portada vista">
         <div class="portada-texto">
             <h1>Postres hechos con pasión</h1>
             <p>Postres caseros, cheesecakes y combos dulces directo a tu mesa en Lima.</p>
-            <a href="#carta" class="btn">Ver Catálogo</a>
+            <a href="#" onclick="mostrarSeccion('carta', event)" class="btn">Ver Catálogo</a>
         </div>
     </header>
 
-    <section id="carta" class="contenedor">
+    <section id="carta" class="contenedor vista">
         <h2>Nuestros Favoritos</h2>
         <div class="grid-productos">
             <div class="card">
@@ -34,7 +34,7 @@
                 <h3>Flan Casero de Vainilla</h3>
                 <p>Suave flan artesanal bañado en caramelo líquido dorado.</p>
                 <span class="precio">S/ 15.00</span>
-                <a href="#pedidos" class="btn-comprar">Pedir ahora</a>
+                <a href="#" onclick="mostrarSeccion('pedidos', event)" class="btn-comprar">Pedir ahora</a>
             </div>
 
             <div class="card">
@@ -42,7 +42,7 @@
                 <h3>Combo Budín y Capuchino</h3>
                 <p>Porción de budín tradicional con pasas acompañado de capuchino espumoso.</p>
                 <span class="precio">S/ 18.00</span>
-                <a href="#pedidos" class="btn-comprar">Pedir ahora</a>
+                <a href="#" onclick="mostrarSeccion('pedidos', event)" class="btn-comprar">Pedir ahora</a>
             </div>
 
             <div class="card">
@@ -50,25 +50,25 @@
                 <h3>Cheesecake de Maracuyá</h3>
                 <p>Base crocante de galleta con crema suave y jalea natural de maracuyá.</p>
                 <span class="precio">S/ 22.00</span>
-                <a href="#pedidos" class="btn-comprar">Pedir ahora</a>
+                <a href="#" onclick="mostrarSeccion('pedidos', event)" class="btn-comprar">Pedir ahora</a>
             </div>
         </div>
     </section>
 
-    <section id="nosotros" class="nosotros">
+    <section id="nosotros" class="nosotros vista">
         <div class="contenedor">
             <h2>Sobre Nosotros</h2>
             <p>En <strong>Dulce Encanto</strong> preparamos cada postre desde cero usando ingredientes frescos y seleccionados. Nuestro objetivo es endulzar tus tardes y celebraciones con recetas caseras inolvidables.</p>
         </div>
     </section>
 
-    <section id="pedidos" class="contenedor">
+    <section id="pedidos" class="contenedor vista">
         <h2>Haz tu Pedido</h2>
-        <form class="formulario">
+        <form class="formulario" onsubmit="enviarPedido(event)">
             <input type="text" placeholder="Tu nombre completo" required>
             <input type="tel" placeholder="Tu número de WhatsApp" required>
-            <select>
-                <option>Selecciona un postre...</option>
+            <select required>
+                <option value="">Selecciona un postre...</option>
                 <option>Flan Casero de Vainilla - S/ 15.00</option>
                 <option>Combo Budín y Capuchino - S/ 18.00</option>
                 <option>Cheesecake de Maracuyá - S/ 22.00</option>
@@ -79,8 +79,32 @@
     </section>
 
     <footer>
-        <p>© 2026 Dulce Encanto - Proyecto Web creado por Hernando Flores</p>
+        <p>© 2026 Dulce Encanto - Proyecto Web creado por Joaquin Flores</p>
     </footer>
+
+    <script>
+        function mostrarSeccion(id, evento) {
+            if (evento) evento.preventDefault();
+
+            // Oculta todas las secciones con la clase "vista"
+            document.querySelectorAll('.vista').forEach(seccion => {
+                seccion.style.display = 'none';
+            });
+
+            // Muestra solo la sección seleccionada
+            const activa = document.getElementById(id);
+            activa.style.display = (id === 'inicio') ? 'flex' : 'block';
+        }
+
+        function enviarPedido(evento) {
+            evento.preventDefault();
+            alert('🍰 ¡Gracias! Tu pedido en Dulce Encanto ha sido registrado.');
+            evento.target.reset();
+        }
+
+        // Muestra únicamente "Inicio" al abrir la página
+        mostrarSeccion('inicio');
+    </script>
 
 </body>
 </html>
